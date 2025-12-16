@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>溪安处 - 解压App</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f8f9fa;
+            background-image: linear-gradient(135deg, #e8f5e8 0%, #f3e5f5 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 应用容器 */
+        .app-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        /* 标题样式 */
+        h1 {
+            color: #4a7c59;
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            color: #5a8c6a;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            font-weight: 400;
+        }
+
+        /* 导航栏样式 */
+        .navbar {
+            background-color: #4a7c59;
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar h1 {
+            color: white;
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        /* 底部导航 */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 600px;
+            background-color: rgba(255, 255, 255, 0.95);
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            color: #666;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn.active {
+            background-color: #4a7c59;
+            color: white;
+        }
+
+        /* 页面容器 */
+        .page {
+            display: none;
+            padding: 20px;
+            padding-bottom: 80px;
+            min-height: calc(100vh - 120px);
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* 首页样式 */
+        .home-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .home-bg {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #4a7c59 0%, #6a9c7a 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(74, 124, 89, 0.3);
+        }
+
+        .home-bg i {
+            font-size: 80px;
+            color: white;
+        }
+
+        .home-title {
+            font-size: 1.5rem;
+            color: #4a7c59;
+            margin-bottom: 10px;
+        }
+
+        .home-subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 0.9rem;
+        }
+
+        .home-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .home-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-green {
+            background-color: #4a7c59;
+            color: white;
+        }
+
+        .btn-green:hover {
+            background-color: #3a6c49;
+            transform: translateY(-2px);
+        }
+
+        .btn-pink {
+            background-color: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .btn-pink:hover {
+            background-color: #e1bee7;
+            transform: translateY(-2px);
+        }
+
+        /* 小游戏界面 */
+        .game-page {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .game-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-color: #4a7c59;
+        }
+
+        .game-card i {
+            font-size: 40px;
+            color: #4a7c59;
+            margin-bottom: 15px;
+        }
+
+        .game-card h3 {
+            margin: 0 0 10px 0;
+            color: #4a7c59;
+            font-size: 1.2rem;
+        }
+
+        .game-card p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* 游戏容器 */
+        .game-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 500px;
+            background-color: #f0f8f0;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-container.active {
+            display: flex;
+        }
+
+        /* 气泡游戏 */
+        #bubble-game {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(74,124,89,0.6));
+            cursor: pointer;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* 沙画游戏 */
+        #sand-game {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: #f5deb3;
+        }
+
+        /* 文字阅读界面 */
+        .reading-page {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .quote-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border-left: 4px solid #4a7c59;
+        }
+
+        .quote-text {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .quote-author {
+            color: #666;
+            font-style: italic;
+        }
+
+        .reading-categories {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .category-btn {
+            background-color: #f0f8f0;
+            border: 1px solid #4a7c59;
+            color: #4a7c59;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn.active {
+            background-color: #4a7c59;
+            color: white;
+        }
+
+        /* 内容列表 */
+        .content-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .content-item {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .content-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-item h3 {
+            margin: 0 0 10px 0;
+            color: #4a7c59;
+            font-size: 1.1rem;
+        }
+
+        .content-item p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* 返回按钮 */
+        .back-btn {
+            background-color: #f0f8f0;
+            border: 1px solid #666;
+            color: #666;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-bottom: 20px;
+            align-self: flex-start;
+        }
+
+        .back-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* 算命页面样式 */
+        .fortune-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .input-section, .result-section {
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: #5a8c6a;
+        }
+
+        .form-group input, .form-group select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: #f9f9f9;
+        }
+
+        .calculate-btn, .reset-btn {
+            background-color: #4a7c59;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .calculate-btn:hover, .reset-btn:hover {
+            background-color: #3a6c49;
+            transform: translateY(-2px);
+        }
+
+        .result-content {
+            background-color: #f0f8f0;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+
+        .result-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .result-label {
+            font-weight: bold;
+            color: #4a7c59;
+            margin-bottom: 5px;
+        }
+
+        .result-value {
+            color: #666;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .game-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .home-bg {
+                width: 150px;
+                height: 150px;
+            }
+
+            .home-bg i {
+                font-size: 60px;
+            }
+        }
+
+        /* 加载动画 */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(74, 124, 89, 0.3);
+            border-radius: 50%;
+            border-top-color: #4a7c59;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部导航 -->
+        <div class="navbar">
+            <h1>溪安处</h1>
+        </div>
+
+        <!-- 首页 -->
+        <div id="home" class="page active">
+            <div class="home-page">
+                <div class="home-bg">
+                    <i>🌊</i>
+                </div>
+                <h2 class="home-title">欢迎来到溪安处</h2>
+                <p class="home-subtitle">在这里，找到内心的平静</p>
+                <div class="home-buttons">
+                    <button class="home-btn btn-green" onclick="switchPage('games')">🎮 小游戏</button>
+                    <button class="home-btn btn-pink" onclick="switchPage('reading')">📚 心灵文字</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 小游戏页面 -->
+        <div id="games" class="page">
+            <h2>🎮 解压小游戏</h2>
+            <div class="game-grid">
+                <div class="game-card" onclick="openGame('bubble')">
+                    <i>🫧</i>
+                    <h3>气泡按压</h3>
+                    <p>轻轻按压气泡，释放压力</p>
+                </div>
+                <div class="game-card" onclick="openGame('sand')">
+                    <i>🏖️</i>
+                    <h3>沙画创作</h3>
+                    <p>在沙地上自由创作</p>
+                </div>
+                <div class="game-card" onclick="openGame('cloud')">
+                    <i>☁️</i>
+                    <h3>云朵整理</h3>
+                    <p>整理飘动的云朵</p>
+                </div>
+                <div class="game-card" onclick="openGame('water')">
+                    <i>💧</i>
+                    <h3>水滴收集</h3>
+                    <p>接住掉落的水滴</p>
+                </div>
+            </div>
+
+            <!-- 游戏容器 -->
+            <div id="game-container" class="game-container">
+                <button class="back-btn" onclick="closeGame()">← 返回</button>
+                <div id="bubble-game" class="game"></div>
+                <div id="sand-game" class="game"></div>
+                <div id="cloud-game" class="game"></div>
+                <div id="water-game" class="game"></div>
+            </div>
+        </div>
+
+        <!-- 文字阅读页面 -->
+        <div id="reading" class="page">
+            <h2>📚 心灵文字</h2>
+            <div class="reading-categories">
+                <button class="category-btn active" onclick="filterCategory('all')">全部</button>
+                <button class="category-btn" onclick="filterCategory('anxiety')">缓解焦虑</button>
+                <button class="category-btn" onclick="filterCategory('mindfulness')">正念冥想</button>
+                <button class="category-btn" onclick="filterCategory('self-love')">自我关爱</button>
+                <button class="category-btn" onclick="filterCategory('nature')">自然疗愈</button>
+            </div>
+            
+            <div class="quote-card">
+                <p class="quote-text" id="daily-quote">今天什么都不做也是可以的。你已经很努力了，休息一下吧。</p>
+                <p class="quote-author">—— 溪安处</p>
+            </div>
+
+            <div class="content-list" id="content-list">
+                <!-- 内容将通过JavaScript动态生成 -->
+            </div>
+        </div>
+
+        <!-- 算命页面 -->
+        <div id="fortune" class="page">
+            <h2>🔮 命运测算</h2>
+            <div class="fortune-container">
+                <div class="input-section">
+                    <h3>请输入您的出生日期和时间</h3>
+                    <form id="fortune-form">
+                        <div class="form-group">
+                            <label for="birth-date">出生日期：</label>
+                            <input type="date" id="birth-date" name="birth-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="birth-time">出生时间：</label>
+                            <input type="time" id="birth-time" name="birth-time" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">性别：</label>
+                            <select id="gender" name="gender" required>
+                                <option value="male">男</option>
+                                <option value="female">女</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="calculate-btn">开始测算</button>
+                    </form>
+                </div>
+                <div class="result-section" id="result-section" style="display: none;">
+                    <h3>测算结果</h3>
+                    <div class="result-content" id="result-content">
+                        <!-- 测算结果将在这里显示 -->
+                    </div>
+                    <button class="reset-btn" onclick="resetFortune()">重新测算</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部导航 -->
+        <div class="bottom-nav">
+            <button class="nav-btn active" onclick="switchPage('home')">🏠 首页</button>
+            <button class="nav-btn" onclick="switchPage('games')">🎮 小游戏</button>
+            <button class="nav-btn" onclick="switchPage('reading')">📚 文字</button>
+            <button class="nav-btn" onclick="switchPage('fortune')">🔮 算命</button>
+        </div>
+    </div>
+
+    <script>
+        // 页面切换功能
+        function switchPage(pageId) {
+            // 隐藏所有页面
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            // 隐藏游戏容器
+            document.getElementById('game-container').classList.remove('active');
+            // 显示选中页面
+            document.getElementById(pageId).classList.add('active');
+            // 更新导航按钮状态
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // 游戏数据
+        const gameContent = {
+            bubble: { name: '气泡按压', description: '轻轻按压气泡，释放压力' },
+            sand: { name: '沙画创作', description: '在沙地上自由创作' },
+            cloud: { name: '云朵整理', description: '整理飘动的云朵' },
+            water: { name: '水滴收集', description: '接住掉落的水滴' }
+        };
+
+        // 打开游戏
+        function openGame(gameId) {
+            // 隐藏所有游戏
+            document.querySelectorAll('.game').forEach(game => {
+                game.style.display = 'none';
+            });
+            // 显示选中游戏
+            document.getElementById(`${gameId}-game`).style.display = 'block';
+            // 显示游戏容器
+            document.getElementById('game-container').classList.add('active');
+            // 初始化游戏
+            initGame(gameId);
+        }
+
+        // 关闭游戏
+        function closeGame() {
+            document.getElementById('game-container').classList.remove('active');
+        }
+
+        // 初始化游戏
+        function initGame(gameId) {
+            const gameElement = document.getElementById(`${gameId}-game`);
+            gameElement.innerHTML = '';
+            
+            switch(gameId) {
+                case 'bubble':
+                    initBubbleGame(gameElement);
+                    break;
+                case 'sand':
+                    initSandGame(gameElement);
+                    break;
+                case 'cloud':
+                    initCloudGame(gameElement);
+                    break;
+                case 'water':
+                    initWaterGame(gameElement);
+                    break;
+            }
+        }
+
+        // 气泡游戏
+        function initBubbleGame(container) {
+            container.style.position = 'relative';
+            container.style.overflow = 'hidden';
+            
+            // 创建气泡
+            function createBubble() {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = Math.random() * 50 + 20;
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                bubble.style.left = `${Math.random() * 100}%`;
+                bubble.style.top = `${Math.random() * 100}%`;
+                bubble.style.animationDelay = `${Math.random() * 3}s`;
+                
+                // 点击气泡
+                bubble.addEventListener('click', () => {
+                    bubble.style.transform = 'scale(1.5)';
+                    bubble.style.opacity = '0';
+                    setTimeout(() => {
+                        bubble.remove();
+                    }, 300);
+                });
+                
+                container.appendChild(bubble);
+                
+                // 自动移除气泡
+                setTimeout(() => {
+                    if (bubble.parentNode) {
+                        bubble.remove();
+                    }
+                }, 10000);
+            }
+            
+            // 持续生成气泡
+            const bubbleInterval = setInterval(createBubble, 800);
+            
+            // 初始生成一些气泡
+            for (let i = 0; i < 8; i++) {
+                createBubble();
+            }
+            
+            // 保存 interval 以便清理
+            container.bubbleInterval = bubbleInterval;
+        }
+
+        // 沙画游戏
+        function initSandGame(container) {
+            container.style.background = '#f5deb3';
+            container.style.cursor = 'crosshair';
+            
+            let isDrawing = false;
+            
+            container.addEventListener('mousedown', (e) => {
+                isDrawing = true;
+                draw(e);
+            });
+            
+            container.addEventListener('mousemove', (e) => {
+                if (isDrawing) {
+                    draw(e);
+                }
+            });
+            
+            container.addEventListener('mouseup', () => {
+                isDrawing = false;
+            });
+            
+            container.addEventListener('mouseleave', () => {
+                isDrawing = false;
+            });
+            
+            // 触摸事件支持
+            container.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                isDrawing = true;
+                const touch = e.touches[0];
+                draw(touch);
+            });
+            
+            container.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                if (isDrawing) {
+                    const touch = e.touches[0];
+                    draw(touch);
+                }
+            });
+            
+            container.addEventListener('touchend', () => {
+                isDrawing = false;
+            });
+            
+            function draw(e) {
+                const sand = document.createElement('div');
+                sand.style.position = 'absolute';
+                sand.style.width = '10px';
+                sand.style.height = '10px';
+                sand.style.borderRadius = '50%';
+                sand.style.background = '#d2b48c';
+                sand.style.left = `${e.clientX - container.offsetLeft - 5}px`;
+                sand.style.top = `${e.clientY - container.offsetTop - 5}px`;
+                sand.style.pointerEvents = 'none';
+                
+                container.appendChild(sand);
+                
+                // 缓慢消失
+                setTimeout(() => {
+                    sand.style.opacity = '0';
+                    setTimeout(() => {
+                        sand.remove();
+                    }, 1000);
+                }, 2000);
+            }
+        }
+
+        // 云朵游戏
+        function initCloudGame(container) {
+            container.style.background = '#87ceeb';
+            
+            // 创建云朵
+            function createCloud() {
+                const cloud = document.createElement('div');
+                cloud.style.position = 'absolute';
+                cloud.style.fontSize = '40px';
+                cloud.innerText = '☁️';
+                cloud.style.left = `${Math.random() * 100}%`;
+                cloud.style.top = `${Math.random() * 100}%`;
+                cloud.style.cursor = 'move';
+                cloud.draggable = true;
+                
+                // 拖拽功能
+                cloud.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.setData('text/plain', 'cloud');
+                });
+                
+                container.appendChild(cloud);
+            }
+            
+            // 初始生成云朵
+            for (let i = 0; i < 5; i++) {
+                createCloud();
+            }
+            
+            // 允许放置
+            container.addEventListener('dragover', (e) => {
+                e.preventDefault();
+            });
+            
+            container.addEventListener('drop', (e) => {
+                e.preventDefault();
+            });
+        }
+
+        // 水滴游戏
+        function initWaterGame(container) {
+            container.style.background = '#e0f7fa';
+            
+            // 创建容器
+            const bucket = document.createElement('div');
+            bucket.style.position = 'absolute';
+            bucket.style.bottom = '50px';
+            bucket.style.left = '50%';
+            bucket.style.transform = 'translateX(-50%)';
+            bucket.style.width = '100px';
+            bucket.style.height = '80px';
+            bucket.style.border = '3px solid #4fc3f7';
+            bucket.style.borderTop = 'none';
+            bucket.style.borderRadius = '0 0 20px 20px';
+            bucket.style.background = 'rgba(79, 195, 247, 0.2)';
+            bucket.id = 'bucket';
+            
+            container.appendChild(bucket);
+            
+            // 移动容器
+            container.addEventListener('mousemove', (e) => {
+                const bucket = document.getElementById('bucket');
+                const x = e.clientX - container.offsetLeft - 50;
+                bucket.style.left = `${Math.max(0, Math.min(x, container.offsetWidth - 100))}px`;
+            });
+            
+            // 触摸支持
+            container.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                const touch = e.touches[0];
+                const bucket = document.getElementById('bucket');
+                const x = touch.clientX - container.offsetLeft - 50;
+                bucket.style.left = `${Math.max(0, Math.min(x, container.offsetWidth - 100))}px`;
+            });
+            
+            // 创建水滴
+            function createWaterDrop() {
+                const drop = document.createElement('div');
+                drop.style.position = 'absolute';
+                drop.style.fontSize = '20px';
+                drop.innerText = '💧';
+                drop.style.left = `${Math.random() * 100}%`;
+                drop.style.top = '-20px';
+                drop.style.pointerEvents = 'none';
+                
+                container.appendChild(drop);
+                
+                // 下落动画
+                let y = 0;
+                const speed = 2;
+                const interval = setInterval(() => {
+                    y += speed;
+                    drop.style.top = `${y}px`;
+                    
+                    // 检测碰撞
+                    const bucket = document.getElementById('bucket');
+                    const bucketRect = bucket.getBoundingClientRect();
+                    const dropRect = drop.getBoundingClientRect();
+                    
+                    if (dropRect.bottom >= bucketRect.top &&
+                        dropRect.left >= bucketRect.left &&
+                        dropRect.right <= bucketRect.right) {
+                        drop.remove();
+                        clearInterval(interval);
+                    }
+                    
+                    // 超出底部
+                    if (y > container.offsetHeight) {
+                        drop.remove();
+                        clearInterval(interval);
+                    }
+                }, 16);
+            }
+            
+            // 持续生成水滴
+            setInterval(createWaterDrop, 1000);
+        }
+
+        // 心灵文字内容
+        const readingContent = [
+            {
+                id: 1,
+                title: '焦虑是天空中的乌云',
+                content: '乌云会来，也会走。它只是天空的一部分，不是全部。此刻的你，就是那片天空，包容一切。',
+                category: 'anxiety'
+            },
+            {
+                id: 2,
+                title: '每一次呼吸，都是新的开始',
+                content: '放下那些你无法控制的事，专注于当下的呼吸。每一次吸气，都是新的希望；每一次呼气，都是对过去的释然。',
+                category: 'mindfulness'
+            },
+            {
+                id: 3,
+                title: '你已经足够好',
+                content: '不必强迫自己变成别人喜欢的样子，不必总是追求完美。你现在的样子，就很好。',
+                category: 'self-love'
+            },
+            {
+                id: 4,
+                title: '自然的治愈力量',
+                content: '走进自然，感受阳光的温暖，聆听鸟儿的歌唱，触摸树叶的纹理。自然会用它最温柔的方式治愈你。',
+                category: 'nature'
+            },
+            {
+                id: 5,
+                title: '允许自己慢慢来',
+                content: '生活不是比赛，不需要总是那么快。允许自己慢慢来，欣赏沿途的风景，感受每一个瞬间的美好。',
+                category: 'anxiety'
+            },
+            {
+                id: 6,
+                title: '正念的力量',
+                content: '正念不是让你停止思考，而是让你学会观察自己的 thoughts，不被它们所控制。像旁观者一样，看着它们来来去去。',
+                category: 'mindfulness'
+            },
+            {
+                id: 7,
+                title: '好好爱自己',
+                content: '你值得被温柔以待，包括被自己温柔以待。给自己一个拥抱，说一声："你辛苦了，我爱你。"',
+                category: 'self-love'
+            },
+            {
+                id: 8,
+                title: '倾听内心的声音',
+                content: '有时候，我们太忙碌了，以至于听不到内心的声音。停下来，安静地坐一会儿，听听自己真正想要的是什么。',
+                category: 'nature'
+            }
+        ];
+
+        // 生成内容列表
+        function generateContentList(category = 'all') {
+            const container = document.getElementById('content-list');
+            const filteredContent = category === 'all' 
+                ? readingContent 
+                : readingContent.filter(item => item.category === category);
+            
+            container.innerHTML = filteredContent.map(item => `
+                <div class="content-item">
+                    <h3>${item.title}</h3>
+                    <p>${item.content}</p>
+                </div>
+            `).join('');
+        }
+
+        // 过滤分类
+        function filterCategory(category) {
+            // 更新按钮状态
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // 生成对应内容
+            generateContentList(category);
+        }
+
+        // 每日语录
+        const dailyQuotes = [
+            '今天什么都不做也是可以的。你已经很努力了，休息一下吧。',
+            '此刻的你，很好。不需要变得更好，也值得被爱。',
+            '焦虑是正常的，我陪着你。慢慢呼吸，一切都会过去。',
+            '放下那些你无法控制的事，专注于你能做的。',
+            '你不需要向任何人证明什么。做自己，就足够了。',
+            '每一个瞬间，都有它的意义。哪怕是焦虑的时刻，也是在提醒你要照顾自己。',
+            '允许自己有脆弱的时刻。脆弱不是软弱，而是真实。',
+            '休息不是浪费时间，是为了更好地出发。'
+        ];
+
+        // 更新每日语录
+        function updateDailyQuote() {
+            const quoteElement = document.getElementById('daily-quote');
+            const randomQuote = dailyQuotes[Math.floor(Math.random() * dailyQuotes.length)];
+            quoteElement.textContent = randomQuote;
+        }
+
+        // 算命功能
+        // 表单提交事件
+        document.addEventListener('DOMContentLoaded', () => {
+            generateContentList();
+            updateDailyQuote();
+            
+            // 算命表单提交事件
+            const fortuneForm = document.getElementById('fortune-form');
+            fortuneForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                calculateFortune();
+            });
+        });
+
+        // 测算命运
+        function calculateFortune() {
+            // 获取表单数据
+            const birthDate = document.getElementById('birth-date').value;
+            const birthTime = document.getElementById('birth-time').value;
+            const gender = document.getElementById('gender').value;
+            
+            // 验证输入
+            if (!birthDate || !birthTime) {
+                alert('请填写完整的出生日期和时间');
+                return;
+            }
+            
+            // 转换为Date对象
+            const fullBirthDate = new Date(birthDate + 'T' + birthTime);
+            
+            // 计算农历日期
+            const lunarDate = convertToLunar(fullBirthDate);
+            
+            // 计算天干地支
+            const ganZhi = calculateGanZhi(fullBirthDate);
+            
+            // 分析命格
+            const destiny = analyzeDestiny(ganZhi, gender);
+            
+            // 预测运势
+            const fortune = predictFortune(ganZhi, gender);
+            
+            // 显示结果
+            displayResult(ganZhi, destiny, fortune, lunarDate);
+        }
+
+        // 农历转换功能 (简化实现)
+        function convertToLunar(date) {
+            // 这里使用简化的农历转换，实际项目中需要更精确的算法
+            const lunarMonths = ['正月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '冬月', '腊月'];
+            const lunarDays = ['初一', '初二', '初三', '初四', '初五', '初六', '初七', '初八', '初九', '初十',
+                              '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
+                              '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十'];
+            
+            // 简化计算，实际需要精确的农历算法
+            const lunarMonth = lunarMonths[date.getMonth()];
+            const lunarDay = lunarDays[date.getDate() - 1] || lunarDays[lunarDays.length - 1];
+            
+            return { month: lunarMonth, day: lunarDay };
+        }
+
+        // 天干地支计算
+        function calculateGanZhi(date) {
+            const tianGan = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+            const diZhi = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+            const shengXiao = ['鼠', '牛', '虎', '兔', '龙', '蛇', '马', '羊', '猴', '鸡', '狗', '猪'];
+            
+            // 计算年柱
+            const year = date.getFullYear();
+            const yearTianGanIndex = (year - 4) % 10;
+            const yearDiZhiIndex = (year - 4) % 12;
+            const yearGanZhi = tianGan[yearTianGanIndex] + diZhi[yearDiZhiIndex];
+            const zodiac = shengXiao[yearDiZhiIndex];
+            
+            // 计算月柱
+            const month = date.getMonth() + 1;
+            const monthTianGanIndex = (yearTianGanIndex * 2 + month) % 10;
+            const monthDiZhiIndex = (month + 2) % 12;
+            const monthGanZhi = tianGan[monthTianGanIndex] + diZhi[monthDiZhiIndex];
+            
+            // 计算日柱 (简化实现)
+            const dayTianGanIndex = (year + Math.floor(year / 4) + 5) % 10;
+            const dayDiZhiIndex = (year + Math.floor(year / 4) + 5) % 12;
+            const dayGanZhi = tianGan[dayTianGanIndex] + diZhi[dayDiZhiIndex];
+            
+            // 计算时柱
+            const hour = date.getHours();
+            const hourDiZhiIndex = Math.floor(hour / 2) % 12;
+            const hourTianGanIndex = (dayTianGanIndex * 2 + hourDiZhiIndex) % 10;
+            const hourGanZhi = tianGan[hourTianGanIndex] + diZhi[hourDiZhiIndex];
+            
+            return {
+                year: yearGanZhi,
+                month: monthGanZhi,
+                day: dayGanZhi,
+                hour: hourGanZhi,
+                zodiac: zodiac
+            };
+        }
+
+        // 命格分析
+        function analyzeDestiny(ganZhi, gender) {
+            const tianGan = ganZhi.day.charAt(0);
+            const diZhi = ganZhi.day.charAt(1);
+            
+            // 简化的命格分析
+            const destinyTypes = {
+                '甲': { type: '木命', description: '你是木命人，性格正直，有上进心，喜欢帮助他人。' },
+                '乙': { type: '木命', description: '你是木命人，性格温和，富有创造力，善于沟通。' },
+                '丙': { type: '火命', description: '你是火命人，性格热情，充满活力，有领导才能。' },
+                '丁': { type: '火命', description: '你是火命人，性格细腻，富有爱心，喜欢照顾他人。' },
+                '戊': { type: '土命', description: '你是土命人，性格稳重，脚踏实地，值得信赖。' },
+                '己': { type: '土命', description: '你是土命人，性格温和，善于协调，有耐心。' },
+                '庚': { type: '金命', description: '你是金命人，性格坚强，果断勇敢，有决断力。' },
+                '辛': { type: '金命', description: '你是金命人，性格细心，追求完美，注重细节。' },
+                '壬': { type: '水命', description: '你是水命人，性格聪明，灵活多变，适应力强。' },
+                '癸': { type: '水命', description: '你是水命人，性格温柔，富有想象力，直觉敏锐。' }
+            };
+            
+            return destinyTypes[tianGan] || { type: '未知', description: '无法分析你的命格。' };
+        }
+
+        // 运势预测
+        function predictFortune(ganZhi, gender) {
+            // 简化的运势预测
+            const currentYear = new Date().getFullYear();
+            const currentMonth = new Date().getMonth() + 1;
+            
+            // 生成随机运势（实际应根据天干地支关系计算）
+            const fortunes = [
+                { period: '今年', luck: '吉', description: '今年运势不错，事业上有机会得到提升，财运亨通。' },
+                { period: '本月', luck: '中吉', description: '本月运势平稳，适合学习和充电，感情方面有进展。' },
+                { period: '本周', luck: '大吉', description: '本周运势极佳，有贵人相助，适合做出重要决定。' }
+            ];
+            
+            return fortunes;
+        }
+
+        // 显示结果
+        function displayResult(ganZhi, destiny, fortune, lunarDate) {
+            const resultContent = document.getElementById('result-content');
+            const resultSection = document.getElementById('result-section');
+            
+            let html = `
+                <div class="result-item">
+                    <div class="result-label">基本信息</div>
+                    <div class="result-value">
+                        <p>生肖：${ganZhi.zodiac}</p>
+                        <p>农历日期：${lunarDate.month}${lunarDate.day}</p>
+                    </div>
+                </div>
+                
+                <div class="result-item">
+                    <div class="result-label">八字命理</div>
+                    <div class="result-value">
+                        <p>年柱：${ganZhi.year}</p>
+                        <p>月柱：${ganZhi.month}</p>
+                        <p>日柱：${ganZhi.day}</p>
+                        <p>时柱：${ganZhi.hour}</p>
+                    </div>
+                </div>
+                
+                <div class="result-item">
+                    <div class="result-label">命格分析</div>
+                    <div class="result-value">
+                        <p>命局：${destiny.type}</p>
+                        <p>${destiny.description}</p>
+                    </div>
+                </div>
+                
+                <div class="result-item">
+                    <div class="result-label">运势预测</div>
+                    <div class="result-value">
+                        ${fortune.map(item => `
+                            <p><strong>${item.period}：</strong>${item.description}（${item.luck}）</p>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            resultContent.innerHTML = html;
+            resultSection.style.display = 'block';
+        }
+
+        // 重置测算
+        function resetFortune() {
+            document.getElementById('fortune-form').reset();
+            document.getElementById('result-section').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
